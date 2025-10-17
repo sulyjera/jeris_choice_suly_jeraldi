@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Jeri's Choice - Tienda de skincare natural. Prototipo desarrollado por Suly Jeraldi Flores.">
+  <title>Jeri'schoice_Suly_Jeraldi - Contacto</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container flex">
+      <div class="brand">
+        <img src="images/brand_hero.svg" alt="Jeri's Choice">
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalog.html">Catálogo</a>
+        <a href="contact.html">Contacto</a>
+        <span class="cart-count" id="cartCount">0</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Contacto y servicio al cliente</h1>
+    <div class="contact-grid" style="margin-top:12px">
+      <div>
+        <div class="card">
+          <h3>Escríbenos</h3>
+          <form onsubmit="event.preventDefault(); alert('Mensaje simulado enviado. Gracias!'); this.reset();">
+            <label>Nombre<br><input required type="text" name="name" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd"></label><br><br>
+            <label>Correo<br><input required type="email" name="email" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd"></label><br><br>
+            <label>Mensaje<br><textarea required name="message" rows="5" style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd"></textarea></label><br><br>
+            <button class="btn" type="submit">Enviar</button>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Atención</h3>
+          <p>Horario: Lunes a Viernes 9:00 - 18:00</p>
+          <p>Tel: 81 5555 1234</p>
+          <p>Email: contacto@jerischoice.com</p>
+        </div>
+
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Preguntas frecuentes</h3>
+          <p><strong>¿Cómo realizo una devolución?</strong><br>Solicita el retorno por correo y envía el producto en 14 días en su empaque original.</p>
+          <p><strong>¿Cuánto tarda el envío?</strong><br>Envíos nacionales: 3-7 días hábiles.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Contrato electrónico (resumen)</h3>
+          <p>Al confirmar la compra el comprador y Jeri's Choice celebran un contrato electrónico que regula el proceso de compra, entrega del producto y condiciones de devolución. El comprobante digital sirve como constancia.</p>
+          <p class="terms"><strong>Datos de la organización:</strong><br>Jeri's Choice • Calle Álamo #777 • San Pedro, Nuevo León • contacto@jerischoice.com</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Jeri's Choice</strong><br>
+          Calle Álamo #777, San Pedro, Nuevo León, México<br>
+          contacto@jerischoice.com | 81 5555 1234
+        </div>
+        <div class="terms">
+          Política de privacidad • Términos y condiciones
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

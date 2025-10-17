@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Jeri's Choice - Tienda de skincare natural. Prototipo desarrollado por Suly Jeraldi Flores.">
+  <title>Jeri'schoice_Suly_Jeraldi - Catálogo</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container flex">
+      <div class="brand">
+        <img src="images/brand_hero.svg" alt="Jeri's Choice">
+      </div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="catalog.html">Catálogo</a>
+        <a href="contact.html">Contacto</a>
+        <span class="cart-count" id="cartCount">0</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Catálogo de productos</h1>
+    <p class="muted">Filtra por categoría o revisa nuestras fichas de producto con ingredientes y rituales de uso.</p>
+
+    <section style="margin-top:12px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <label><input type="radio" name="cat" value="all" checked onchange="filterCat(this.value)"> Todos</label>
+        <label><input type="radio" name="cat" value="Limpiadores" onchange="filterCat(this.value)"> Limpiadores</label>
+        <label><input type="radio" name="cat" value="Sueros" onchange="filterCat(this.value)"> Sueros</label>
+        <label><input type="radio" name="cat" value="Mascarillas" onchange="filterCat(this.value)"> Mascarillas</label>
+        <label><input type="radio" name="cat" value="Hidratantes" onchange="filterCat(this.value)"> Hidratantes</label>
+      </div>
+
+      <div id="productGrid" class="grid"></div>
+    </section>
+
+    <section style="margin-top:20px">
+      <div class="card">
+        <h3>Resumen de la transacción de venta (ejemplo)</h3>
+        <p>Al realizar la compra, se genera un comprobante con:</p>
+        <ul>
+          <li>Productos adquiridos y cantidades</li>
+          <li>Precio unitario y subtotal</li>
+          <li>Impuestos (si aplican)</li>
+          <li>Costos de envío</li>
+          <li>Método de pago y número de autorización (simulado)</li>
+        </ul>
+        <p class="terms">Contrato electrónico: Al confirmar la compra usted acepta los términos y condiciones. Conserva una copia digital del comprobante por correo.</p>
+        <p><button class="btn" id="checkoutBtn">Simular pago</button></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>Jeri's Choice</strong><br>
+          Calle Álamo #777, San Pedro, Nuevo León, México<br>
+          contacto@jerischoice.com | 81 5555 1234
+        </div>
+        <div class="terms">
+          <a href="#contract">Contrato electrónico</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Additional simple filter logic
+    function filterCat(cat){
+      const all = [
+        {id:1,name:"Limpiador Suave - Jeri's Choice", price:150.00, image:"images/product_cleanser.svg", short:"Limpia y calma la piel", long:"Limpiador natural, con aloe y extractos calmantes. Uso: aplicar sobre piel húmeda y enjuagar.", category:"Limpiadores"},
+        {id:2,name:"Suero Vitamina C - Jeri's Choice", price:320.00, image:"images/product_serum.svg", short:"Ilumina y unifica", long:"Suero con vitamina C estable y ácido hialurónico. Uso: aplicar 2-3 gotas en rostro limpio.", category:"Sueros"},
+        {id:3,name:"Mascarilla Nutritiva - Jeri's Choice", price:220.00, image:"images/product_mask.svg", short:"Ritual semanal de nutrición", long:"Mascarilla en crema con arcilla suave y aceites nutritivos. Uso: aplicar 10 min y retirar.", category:"Mascarillas"},
+        {id:4,name:"Crema Hidratante de Día - Jeri's Choice", price:260.00, image:"images/product_moisturizer.svg", short:"Hidratación ligera", long:"Hidratante con filtros antioxidantes y textura ligera. Uso: mañana y noche.", category:"Hidratantes"}
+      ];
+      const filtered = (cat === 'all') ? all : all.filter(p=>p.category===cat);
+      renderProducts(filtered, "productGrid");
+    }
+  </script>
+</body>
+</html>
